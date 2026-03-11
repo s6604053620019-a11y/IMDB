@@ -1,0 +1,877 @@
+<!DOCTYPE html>
+<html lang="th">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IMDB Ultra Insights | กระบวนการวิทยาศาสตร์ข้อมูล</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Google Fonts: IBM Plex Sans Thai (Headings) + Sarabun (Body) -->
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&family=Sarabun:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://unpkg.com/aos@next/dist/aos.css" />
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+    <header class="hero">
+        <div class="mesh-bg"></div>
+        <div class="container" data-aos="fade-up">
+            <h4 class="hero-label">บทวิเคราะห์ข้อมูลปี 2006 — 2016</h4>
+            <h1 class="hero-title">IMDB MOVIE <span class="accent">DATA ENGINE</span></h1>
+            <p class="hero-subtitle">กระบวนการเตรียมข้อมูลและการวิเคราะห์เชิงลึกระดับ Professional</p>
+        </div>
+    </header>
+
+    <!-- Section: Project Overview (Enhanced) -->
+    <section class="section section-dark" id="overview">
+        <div class="container">
+            <div class="section-intro" data-aos="fade-right">
+                <h2 class="section-heading">PROJECT <span class="accent">OVERVIEW</span></h2>
+                <p>ข้อมูลเบื้องต้นและแนวทางการวิเคราะห์สำหรับภาพรวมของโปรเจกต์</p>
+            </div>
+
+            <div class="overview-grid">
+                <!-- Info Cards Area -->
+                <div class="overview-info-area">
+                    <div class="glass-card" data-aos="fade-up">
+                        <div class="overview-icon">📊</div>
+                        <div class="overview-text">
+                            <h3>ข้อมูลเกี่ยวกับอะไร?</h3>
+                            <p>ชุดข้อมูลภาพยนตร์จาก <b>IMDB (2006-2016)</b> จำนวน 1,000 รายการ
+                                ประกอบด้วยตัวแปรสำคัญอย่าง Revenue, Rating, Metascore, และ Runtime</p>
+                        </div>
+                    </div>
+
+                    <div class="glass-card" data-aos="fade-up" data-aos-delay="100">
+                        <div class="overview-icon">🔍</div>
+                        <div class="overview-text">
+                            <h3>ทำ Analysis/Model อะไร?</h3>
+                            <p>วิเคราะห์ <b>EDA</b> เพื่อหา Insight ตลาดหนัง และสร้าง <b>AI Recommender</b>
+                                สำหรับแนะนำหนังที่คล้ายคลึงกันด้วยเทคนิค Content-based</p>
+                        </div>
+                    </div>
+
+                    <div class="glass-card" data-aos="fade-up" data-aos-delay="200">
+                        <div class="overview-icon">⚙️</div>
+                        <div class="overview-text">
+                            <h3>ใช้ Technique อะไร?</h3>
+                            <p>ขุมพลัง <b>Python</b> (Pandas/Scikit-learn) ผสานกับ <b>TF-IDF & Cosine Similarity</b>
+                                และนำเสนอผ่าน <b>Chart.js</b></p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Workflow Area -->
+                <div class="workflow-area" data-aos="fade-left">
+                    <div class="glass-card full-height" style="display: block;">
+                        <div class="overview-icon" style="margin-bottom: 15px;">🚀</div>
+                        <h3 style="margin-bottom: 20px;">ขั้นตอนการทำ Project</h3>
+                        <div class="timeline-container">
+                            <div class="timeline-item-new">
+                                <span class="timeline-number">1</span>
+                                <div class="timeline-content">
+                                    <h4>Data Preparation</h4>
+                                    <p>ทำความสะอาดและจัดการค่า Missing</p>
+                                </div>
+                            </div>
+                            <div class="timeline-item-new">
+                                <span class="timeline-number">2</span>
+                                <div class="timeline-content">
+                                    <h4>Deep EDA</h4>
+                                    <p>วิเคราะห์เจาะลึก Insight ของตลาด</p>
+                                </div>
+                            </div>
+                            <div class="timeline-item-new">
+                                <span class="timeline-number">3</span>
+                                <div class="timeline-content">
+                                    <h4>AI Modeling</h4>
+                                    <p>สร้างระบบแนะนำหนังอัจฉริยะ</p>
+                                </div>
+                            </div>
+                            <div class="timeline-item-new">
+                                <span class="timeline-number">4</span>
+                                <div class="timeline-content">
+                                    <h4>UI/UX Dashboard</h4>
+                                    <p>พัฒนาระบบนำเสนอข้อมูลแบบโต้ตอบ</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <main>
+        <!-- Section: สรุปภาพรวม -->
+        <section class="section section-dark">
+            <div class="container">
+                <div class="metrics-grid" data-aos="zoom-in">
+                    <div class="metric-item">
+                        <p class="metric-label">จำนวนภาพยนตร์</p>
+                        <h2 class="metric-value counter" data-target="1000">0</h2>
+                    </div>
+                    <div class="metric-item accent-metric">
+                        <p class="metric-label">เรตติ้งเฉลี่ย</p>
+                        <h2 class="metric-value counter" data-target="6.7" data-decimals="1">0</h2>
+                    </div>
+                    <div class="metric-item">
+                        <p class="metric-label">รายได้รวม (ล้านเหรียญ)</p>
+                        <h2 class="metric-value"><span class="counter" data-target="82.9" data-decimals="1">0</span>M
+                        </h2>
+                    </div>
+                    <div class="metric-item">
+                        <p class="metric-label">Metascore เฉลี่ย</p>
+                        <h2 class="metric-value counter" data-target="58.9" data-decimals="1">0</h2>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 8: Presentation Slide Deck (MOVED TO TOP) -->
+        <section class="section-slides" id="presentation" style="margin-top: 20px;">
+            <div class="container">
+                <div class="slides-container" id="mainSlides">
+                    <!-- Progress Bar -->
+                    <div class="slide-progress">
+                        <div class="progress-fill" id="slideProgressFill"></div>
+                    </div>
+
+                    <!-- Slide 1: Mission (The Hook) -->
+                    <div class="slide active">
+                        <div class="slide-content">
+                            <h2 data-aos="fade-right">THE <span class="accent">MISSION</span></h2>
+                            <p>ค้นหา <strong>"สูตรสำเร็จ"</strong> ของวงการภาพยนตร์ในช่วงทศวรรษ 2006-2016 
+                                เรานำข้อมูลหนังระดับบล็อกบัสเตอร์กว่า 1,000 เรื่องมาวิเคราะห์ เพื่อตอบคำถามว่า 
+                                <em>อะไรคือปัจจัยที่ทำให้หนังทำเงินมหาศาล และกวาดคะแนนวิจารณ์ไปพร้อมกัน?</em></p>
+                            <div class="slide-highlight" style="margin-top: 30px; border-left: 4px solid var(--accent); padding-left: 20px;">
+                                <h4 style="color: var(--accent); margin-bottom: 10px;">The Goal</h4>
+                                <p style="font-size: 1.2rem;">เปลี่ยนข้อมูลดิบให้เป็นกลยุทธ์เชิงลึก สำหรับค่ายหนังและนักลงทุน</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Slide 2: Pipeline (The Challenge) -->
+                    <div class="slide">
+                        <div class="slide-content">
+                            <h2>THE <span class="accent">CHALLENGE</span></h2>
+                            <p style="margin-bottom: 30px;">ข้อมูลในโลกจริงมักมาพร้อมกับ <span style="color: #f82525;">"ความไม่สมบูรณ์"</span> นี่คือวิธีที่เราจัดการกับขยะข้อมูลและสร้างรากฐานที่มั่นคง</p>
+                            <div class="pipeline-steps">
+                                <div class="step-card">
+                                    <div class="step-header">
+                                        <div class="step-icon">🧹</div>
+                                        <h3>Handling NaNs</h3>
+                                    </div>
+                                    <p>รายได้หาย 128 เรื่อง, รีวิวหาย 64 เรื่อง เราอุดช่องโหว่ด้วย Median และ Mean อย่างระมัดระวัง</p>
+                                </div>
+                                <div class="step-card">
+                                    <div class="step-header">
+                                        <div class="step-icon">🔡</div>
+                                        <h3>Standardization</h3>
+                                    </div>
+                                    <p>ปรับ Data Types ให้ถูกต้อง และแปลงชื่อคอลัมน์ให้อ่านง่ายเป็นมาตรฐาน Snake Case</p>
+                                </div>
+                                <div class="step-card">
+                                    <div class="step-header">
+                                        <div class="step-icon">🧩</div>
+                                        <h3>Feature Eng.</h3>
+                                    </div>
+                                    <p>แยก Genre ที่ซ้อนทับกันอยู่ (เช่น Action,Sci-Fi) เพื่อให้โมเดล Machine Learning เข้าใจได้</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Slide 3: Discoveries (The Insights) -->
+                    <div class="slide">
+                        <div class="slide-content">
+                            <h2>KEY <span class="accent">DISCOVERIES</span></h2>
+                            <p style="margin-bottom: 30px;">เราค้นพบ Insight สำคัญ 2 ประการที่เปลี่ยนมุมมองต่อการสร้างหนัง</p>
+                            <div class="grid-2" style="gap: 20px;">
+                                <div class="insight-card-premium" style="flex-direction: column; gap: 15px; padding: 30px;">
+                                    <div style="font-size: 2rem;">📉</div>
+                                    <h4 style="color: var(--text-on-dark);">The 2016 Paradox</h4>
+                                    <p style="font-size: 1.1rem;">ปี 2016 มีการสร้างหนังป้อนตลาดมากที่สุดในรอบทศวรรษ (เกือบ 300 เรื่อง) แต่รายได้เฉลี่ยต่อเรื่องกลับ <strong style="color:#f82525;">"ลดต่ำลง"</strong> ชี้ให้เห็นถึงภาวะผู้ชมล้นตลาด (Market Saturation)</p>
+                                </div>
+                                <div class="insight-card-premium" style="flex-direction: column; gap: 15px; padding: 30px;">
+                                    <div style="font-size: 2rem;">💎</div>
+                                    <h4 style="color: var(--text-on-dark);">Quality = Cash Flow</h4>
+                                    <p style="font-size: 1.1rem;">ความสัมพันธ์ระหว่าง Metascore (นักวิจารณ์) และรายได้อย่างชัดเจน ยิ่งคะแนนนักวิจารณ์สูง โอกาสกวาดรายได้ทะลุ $100M ยิ่งเพิ่มขึ้นทวีคูณ ข้ามผ่านยุค "หนังเกรดบีขายสเปเชียลเอฟเฟกต์"</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Slide 4: AI Model Deep Dive -->
+                    <div class="slide">
+                        <div class="slide-content">
+                            <h2>THE <span class="accent">AI SOLUTION</span></h2>
+                            <p style="margin-bottom: 20px;">เราได้สร้าง Content-based Recommender System เพื่อวิเคราะห์ความคล้ายคลึงขององค์ประกอบหนังและแนะนำเรื่องที่ถัดไป</p>
+                            <div class="pipeline-steps" style="margin-top: 20px;">
+                                <div class="step-card">
+                                    <div class="step-header">
+                                        <div class="step-icon" style="font-size: 1.2rem;">01</div>
+                                        <h3>TF-IDF Vector</h3>
+                                    </div>
+                                    <p>แปลข้อความ (Genre, Director, Actors) ให้เป็นตัวเลขเวกเตอร์ที่คอมพิวเตอร์เข้าใจน้ำหนักความสำคัญ</p>
+                                    <div class="step-code">TfidfVectorizer(stop_words)</div>
+                                </div>
+                                <div class="step-card">
+                                    <div class="step-header">
+                                        <div class="step-icon" style="font-size: 1.2rem;">02</div>
+                                        <h3>Cosine Similarity</h3>
+                                    </div>
+                                    <p>คำนวณองศาระหว่างเวกเตอร์ของหนังแต่ละเรื่อง ยิ่งมุมแคบ แปลว่าหนังยิ่งมีความคล้ายคลึงกัน</p>
+                                    <div class="step-code">cosine_similarity(matrix)</div>
+                                </div>
+                                <div class="step-card">
+                                    <div class="step-header">
+                                        <div class="step-icon" style="font-size: 1.2rem;">03</div>
+                                        <h3>Top-N Suggestion</h3>
+                                    </div>
+                                    <p>ดึงหนัง 5 อันดับแรกที่มีค่า Similarity Score สูงที่สุดจากฐานข้อมูล เพื่อนำเสนอให้ผู้ใช้งาน</p>
+                                    <div class="step-code">scores.argsort()[-5:][::-1]</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                     <!-- Slide 5: The Verdict -->
+                     <div class="slide">
+                        <div class="slide-content">
+                            <h2>THE <span class="accent">VERDICT</span></h2>
+                            <p style="margin-bottom: 30px;">สรุปบทเรียนสำคัญสำหรับการลงทุนสร้างภาพยนตร์ในอนาคต</p>
+                            <ol style="color: white; font-size: 1.4rem; list-style: none; padding: 0;">
+                                <li style="margin-bottom: 25px; display: flex; align-items: flex-start; gap: 15px;">
+                                    <span>🎯</span> 
+                                    <div>
+                                        <strong>Focus on Quality, Not Quantity:</strong> 
+                                        <p style="font-size: 1.1rem; margin-top: 5px;">บทเรียนจากปี 2016 สอนให้รู้ว่าการเน้นคุณภาพบทหนัง (Metascore) สำคัญกว่าการเร่งผลิต</p>
+                                    </div>
+                                </li>
+                                <li style="margin-bottom: 25px; display: flex; align-items: flex-start; gap: 15px;">
+                                    <span>🤖</span> 
+                                    <div>
+                                        <strong>Leverage Data for Casting:</strong> 
+                                        <p style="font-size: 1.1rem; margin-top: 5px;">นักแสดงมีส่วนสัมพัทธ์มหาศาลต่อรายรับ ควรใช้ Data ประเมิน ROI ของค่าตัวนักแสดงก่อนจ้างเสมอ</p>
+                                    </div>
+                                </li>
+                                <li style="margin-bottom: 25px; display: flex; align-items: flex-start; gap: 15px;">
+                                    <span>🔄</span> 
+                                    <div>
+                                        <strong>Personalize the Experience:</strong> 
+                                        <p style="font-size: 1.1rem; margin-top: 5px;">ผู้บริโภคมีตัวเลือกมากเกินไป AI Recommender คือกุญแจสำคัญในการรักษายอด Engagement บนแพลตฟอร์ม</p>
+                                    </div>
+                                </li>
+                            </ol>
+                        </div>
+                    </div>
+
+                    <div class="slide-nav">
+                        <button class="nav-btn" onclick="moveSlide(-1)" title="Previous Slide (Left Arrow)">←</button>
+                        <div class="slide-dots" id="slideDots">
+                            <!-- Dots generated by JS -->
+                        </div>
+                        <button class="nav-btn" onclick="moveSlide(1)" title="Next Slide (Right Arrow)">→</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section: Data Preparation (NEW) -->
+        <section class="section section-light">
+            <div class="container">
+                <div class="section-intro" data-aos="fade-right">
+                    <h2 class="section-heading">DATA <span class="accent">PREPARATION</span></h2>
+                    <p>กระบวนการทำความสะอาดข้อมูล (Data Cleaning) เพื่อความแม่นยำของบทวิเคราะห์</p>
+                </div>
+
+                <div class="pipeline-grid">
+                    <div class="pipeline-item" data-aos="fade-up">
+                        <div class="pipeline-icon">🧹</div>
+                        <h4>Handling NaNs</h4>
+                        <p>จัดการค่าที่สูญหายในคอลัมน์ <b>Revenue</b> (128 รายการ) ด้วยค่า Median และ <b>Metascore</b>
+                            (64 รายการ) ด้วยค่า Mean</p>
+                    </div>
+                    <div class="pipeline-item" data-aos="fade-up" data-aos-delay="100">
+                        <div class="pipeline-icon">🔡</div>
+                        <h4>Standardization</h4>
+                        <p>ปรับชื่อคอลัมน์ให้เป็นมาตรฐาน (Snake Case) และจัดการหน่วยของรายได้และระยะเวลาให้พร้อมคำนวณ
+                        </p>
+                    </div>
+                    <div class="pipeline-item" data-aos="fade-up" data-aos-delay="200">
+                        <div class="pipeline-icon">🧩</div>
+                        <h4>Feature Engineering</h4>
+                        <p>แปลงข้อมูลประเภทหนัง (Genre) จาก String เป็น List และทำ One-Hot Encoding เพื่อใช้ในโมเดล AI
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section: Film Explorer -->
+        <section class="section">
+            <div class="container">
+                <div class="explorer-card" data-aos="fade-up">
+                    <div class="explorer-header">
+                        <h2 style="margin: 0; text-align: center;">DATA <span class="accent">EXPLORER</span></h2>
+                        <p style="text-align: center; color: var(--text-secondary); margin-top: 10px; font-weight: 500;">สำรวจขุมทรัพย์ข้อมูลภาพยนตร์ด้วยตัวกรองแบบอินเทอร์แอกทีฟ</p>
+                        <div class="filters" style="display: flex; gap: 20px; width: 100%; flex-wrap: wrap; background: #f8fafc; padding: 20px; border-radius: 15px; border: 1px solid #e2e8f0; margin-top: 20px;">
+                            <div class="filter-group" style="flex: 1; min-width: 200px;">
+                                <label style="display: block; font-weight: 600; margin-bottom: 8px; color: var(--primary-color);">หมวดหมู่ (Genre)</label>
+                                <select id="genreFilter" class="modern-select" style="width: 100%; padding: 10px; border-radius: 8px; border: 1px solid #cbd5e1; outline: none;">
+                                    <option value="All">ทุกแนวหนัง</option>
+                                </select>
+                            </div>
+                            <div class="filter-group" style="flex: 2; min-width: 300px;">
+                                <label style="display: block; font-weight: 600; margin-bottom: 8px; color: var(--primary-color);">ช่วงปี (Year): <span id="yearDisplay" class="accent" style="font-weight: 800;">2006 - 2016</span></label>
+                                <div style="display: flex; gap: 10px; align-items: center;">
+                                    <span style="font-size: 0.9em; font-weight: 600; color: var(--text-secondary);">2006</span>
+                                    <input type="range" id="yearMin" min="2006" max="2016" value="2006" style="width: 100%; cursor: pointer; accent-color: var(--accent-color);">
+                                    <input type="range" id="yearMax" min="2006" max="2016" value="2016" style="width: 100%; cursor: pointer; accent-color: var(--accent-color);">
+                                    <span style="font-size: 0.9em; font-weight: 600; color: var(--text-secondary);">2016</span>
+                                </div>
+                            </div>
+                            <div class="filter-group" style="flex: 1; min-width: 200px;">
+                                <label style="display: block; font-weight: 600; margin-bottom: 8px; color: var(--primary-color);">เรตติ้งขั้นต่ำ: <span id="ratingDisplay" class="accent" style="font-weight: 800;">0.0</span>⭐</label>
+                                <div style="display: flex; gap: 10px; align-items: center;">
+                                    <span style="font-size: 0.9em; font-weight: 600; color: var(--text-secondary);">0</span>
+                                    <input type="range" id="ratingFilter" min="0" max="10" step="0.1" value="0" style="width: 100%; cursor: pointer; accent-color: var(--accent-color);">
+                                    <span style="font-size: 0.9em; font-weight: 600; color: var(--text-secondary);">10</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div id="filter-metrics" class="metrics-row"></div>
+                    <div class="chart-wrapper-large">
+                        <canvas id="scatterChart"></canvas>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section: Market Maestros -->
+        <section class="section section-dark">
+            <div class="container">
+                <div class="section-intro" data-aos="fade-right">
+                    <h2 class="section-heading">MARKET <span class="accent">MAESTROS</span></h2>
+                    <p>ผู้กำกับและนักแสดงที่มีอิทธิพลต่อความสำเร็จสูงสุด</p>
+                </div>
+                <div class="grid-1">
+                    <div class="card chart-card-maestro-full" data-aos="fade-up">
+                        <div class="card-header">
+                            <h2><span class="text-accent">TOP 10</span> DIRECTORS BY PERFORMANCE</h2>
+                            <p>วิเคราะห์ประสิทธิภาพผู้กำกับผ่านค่าเฉลี่ยเรตติ้ง (Filtering by minimum 2 movies directed)
+                            </p>
+                        </div>
+                        <div class="card-body">
+                            <div class="chart-wrapper-full">
+                                <canvas id="directorChart"></canvas>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card chart-card-maestro-full" data-aos="fade-up">
+                        <div class="card-header">
+                            <h2><span class="text-accent">TOP 10</span> ACTORS BY REVENUE</h2>
+                            <p>วิเคราะห์อิทธิพลของนักแสดงต่อความสำเร็จเชิงพาณิชย์ (Total Revenue in Millions)</p>
+                        </div>
+                        <div class="card-body">
+                            <div class="chart-wrapper-full">
+                                <canvas id="actorChart"></canvas>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 5: Strategic Analytics -->
+        <section class="section">
+            <div class="container">
+                <div class="section-intro" data-aos="fade-right">
+                    <h2 class="section-heading">STRATEGIC <span class="accent">ANALYTICS</span></h2>
+                    <p>เจาะลึกกลยุทธ์การทำเงินและโอกาสทางการตลาดของภาพยนตร์แต่ละประเภท</p>
+                </div>
+                <div class="grid-1">
+                    <div class="card" data-aos="fade-up">
+                        <div class="card-header">
+                            <h2>REVENUE DENSITY OVER TIME</h2>
+                            <p>วิเคราะห์การกระจายตัวของรายได้ (Millions) เพื่อระบุช่วงราคาที่หนังส่วนใหญ่ทำเงินได้จริง
+                            </p>
+                        </div>
+                        <div class="card-body">
+                            <div class="chart-wrapper-full">
+                                <canvas id="revenueDensityChart"></canvas>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card" data-aos="fade-up">
+                        <div class="card-header">
+                            <h2>"GLOBAL HIT" PROBABILITY BY GENRE</h2>
+                            <p>โอกาสในการเป็นหนังฮิตระดับโลก (Revenue > 100M & Rating > 7.5) แยกตามหมวดหมู่</p>
+                        </div>
+                        <div class="card-body">
+                            <div class="chart-wrapper-full">
+                                <canvas id="hitRateChart"></canvas>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Advanced EDA (NEW: Runtime Dist) -->
+        <section class="section section-dark">
+            <div class="container">
+                <div class="section-intro" data-aos="fade-right">
+                    <h2 class="section-heading">ADVANCED <span class="accent">EDA</span></h2>
+                    <p>วิเคราะห์พฤติกรรมข้อมูลและสถิติภาพรวมในมิติที่ลึกซึ้งขึ้น</p>
+                </div>
+
+                <div class="grid-1">
+                    <div class="card chart-card" data-aos="fade-up">
+                        <div class="card-header">
+                            <h3>สัดส่วนประเภทภาพยนตร์ (Genre Distribution)</h3>
+                            <p>สัดส่วนความนิยมของประเภทภาพยนตร์ที่มีการสร้างมากที่สุดในช่วงปี 2006-2016</p>
+                        </div>
+                        <div class="card-body">
+                            <div class="chart-wrapper-full" style="display: flex; justify-content: center; height: 350px;">
+                                <canvas id="genreDistChart"></canvas>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card chart-card" data-aos="fade-up">
+                        <div class="card-header">
+                            <h3>การกระจายตัวของความยาวหนัง (Runtime Distribution)</h3>
+                            <p>วิเคราะห์ความนิยมของระยะเวลาภาพยนตร์ในตลาด เพื่อหาจุดสมดุลที่ผู้ชมพึงพอใจ</p>
+                        </div>
+                        <div class="card-body">
+                            <div class="chart-wrapper-full">
+                                <canvas id="runtimeDistChart"></canvas>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- 2nd Row EDA -->
+                <div class="grid-1" style="grid-template-columns: 1fr;">
+                    <div class="card chart-card" data-aos="fade-up">
+                        <div class="card-header">
+                            <h3>ความสัมพันธ์ระหว่างคะแนนวิจารณ์และรายได้ (Metascore vs Revenue)</h3>
+                            <p>เจาะลึกว่าคุณภาพของบทภาพยนตร์ส่งผลโดยตรงต่อมูลค่าทางเศรษฐกิจอย่างไร</p>
+                        </div>
+                        <div class="card-body">
+                            <div class="chart-wrapper-full">
+                                <canvas id="scoreCorrChart"></canvas>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card chart-card full-width" data-aos="fade-up" style="margin-top: 40px;">
+                    <div class="card-header">
+                        <h3>แนวโน้มรายได้และเรตติ้งรายปี (2006-2016)</h3>
+                    </div>
+                    <div class="card-body">
+                        <div class="chart-wrapper-large">
+                            <canvas id="yearlyTrendChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Executive Insights Callout -->
+                <div class="insight-callout-grid" style="margin-top: 40px;">
+                    <div class="insight-card-premium" data-aos="fade-up">
+                        <div class="insight-icon-glow">💡</div>
+                        <div class="insight-content">
+                            <h4>Market Saturation Insight</h4>
+                            <p>ปี 2016 มีจำนวนหนังสูงสุดแต่รายได้เฉลี่ยต่อเรื่องลดลง
+                                บ่งบอกถึงภาวะการแข่งขันที่สูงขึ้นในตลาด</p>
+                        </div>
+                    </div>
+                    <div class="insight-card-premium" data-aos="fade-up" data-aos-delay="100">
+                        <div class="insight-icon-glow">🔥</div>
+                        <div class="insight-content">
+                            <h4>Rating & Revenue Correlation</h4>
+                            <p>คะแนนเรตติ้งมีความสัมพันธ์เชิงบวกกับรายได้อย่างชัดเจน
+                                หนังคุณภาพสูงมักสร้างมูลค่าทางเศรษฐกิจได้ดีกว่า</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- NEW AI METHODOLOGY SECTION -->
+        <section class="section" style="background-color: var(--white); border-top: 1px solid #ddd;">
+            <div class="container" style="max-width: 1000px; margin: 0 auto;">
+                <div class="section-intro" data-aos="fade-right" style="text-align: center; margin-bottom: 50px;">
+                    <h2 class="section-heading" style="margin-bottom: 15px;">AI SIMILARITY <span class="text-accent">METHODOLOGY</span></h2>
+                    <p style="color: var(--text-secondary); font-size: 1.1rem;">เบื้องหลังสถาปัตยกรรมระบบอัจฉริยะในการแนะนำภาพยนตร์ (Content-Based Filtering)</p>
+                </div>
+                
+                <div class="card" data-aos="fade-up">
+                    <div class="card-header">
+                        <h3>Step 1: Data Preparation & Cleaning</h3>
+                        <p>การเตรียมและทำความสะอาดข้อมูลเพื่อพร้อมนำไปสร้างโมเดล</p>
+                    </div>
+                    <div class="card-body">
+                        <p style="margin-bottom: 15px;">การสร้าง AI Recommendation เริ่มจากการทำความสะอาดข้อมูล โดยเราดึงฟีเจอร์ที่สำคัญเช่น ข้อมูลเรื่องย่อ (Description), หมวดหมู่หนัง (Genre), ผู้กำกับและนักแสดง ในกรณีที่ข้อมูลว่างเปล่า (NaN) เราจะทำการเติมข้อความว่างทับเพื่อป้องกันไม่ให้เกิด Error ระหว่างเทรนโมเดล</p>
+                        <div class="info-container">
+                            <div class="info-box">
+                                <strong>Genre</strong>
+                                <span>Action, Sci-Fi</span>
+                            </div>
+                            <div class="info-arrow">
+                                <span>+</span>
+                                ↓
+                            </div>
+                            <div class="info-box">
+                                <strong>Director</strong>
+                                <span>Christopher Nolan</span>
+                            </div>
+                            <div class="info-arrow">
+                                <span>+</span>
+                                ↓
+                            </div>
+                            <div class="info-box">
+                                <strong>Actors</strong>
+                                <span>Leonardo DiCaprio...</span>
+                            </div>
+                            <div class="info-arrow">
+                                <span>Combine</span>
+                                ➔
+                            </div>
+                            <div class="info-box result">
+                                <strong>Cleaned Text Document</strong>
+                                <span>"Action Sci-Fi Christopher..."</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card" data-aos="fade-up">
+                    <div class="card-header">
+                        <h3>Step 2: Feature Extraction (TF-IDF Vectorization)</h3>
+                        <p>การแปลงข้อความภาษาให้กลายเป็นตัวเลขที่คอมพิวเตอร์เข้าใจได้</p>
+                    </div>
+                    <div class="card-body">
+                        <p style="margin-bottom: 15px;">เราใช้ <code>TfidfVectorizer</code> จากไลบรารี Scikit-Learn ในการคำนวณน้ำหนักของแต่ละคำ (Term Frequency-Inverse Document Frequency) หากคำไหนปรากฏในหนังทุกเรื่อง ค่านั้นจะถูกลดความสำคัญลง (เช่น "the", "a") เพื่อเน้นเฉพาะคำที่เป็น Keyword สำคัญของภาพยนตร์เรื่องนั้นๆจริงๆ</p>
+                        <div class="info-container">
+                            <div class="info-box">
+                                <strong>Cleaned Text Document</strong>
+                                <span>"Action Sci-Fi Christopher..."</span>
+                            </div>
+                            <div class="info-arrow">
+                                <span>TF-IDF Vectorizer</span>
+                                ➔
+                            </div>
+                            <div class="info-matrix">
+                                <div class="matrix-cell">0.00</div>
+                                <div class="matrix-cell highlight">0.82</div>
+                                <div class="matrix-cell">0.00</div>
+                                <div class="matrix-cell highlight">0.45</div>
+                                <div class="matrix-cell">0.00</div>
+                                <div class="matrix-cell highlight">0.67</div>
+                                <div class="matrix-cell highlight">0.12</div>
+                                <div class="matrix-cell">0.00</div>
+                                <div class="matrix-cell">0.00</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card" data-aos="fade-up">
+                    <div class="card-header">
+                        <h3>Step 3: Cosine Similarity Calculation</h3>
+                        <p>การวัดองศาความใกล้เคียงระหว่างภาพยนตร์ 2 เรื่อง</p>
+                    </div>
+                    <div class="card-body">
+                        <p style="margin-bottom: 15px;">เมื่อได้เวกเตอร์ตัวเลขของหนังแต่ละเรื่องแล้ว เราสามารถใช้สูตรหาความคล้ายคลึงโคไซน์ (Cosine Similarity) เพื่อคำนวณว่าหนังเรื่อง A ตรงกับเรื่อง B แค่ไหน ค่าที่ออกมาจะอยู่ระหว่าง 0 (ไม่เหมือนเลย) ถึง 1 (โคตรเหมือน)</p>
+                        <div class="info-container" style="flex-direction: column;">
+                            <div class="vector-diagram">
+                                <div class="vector-angle"></div>
+                                <div class="angle-theta">θ</div>
+                                <div class="vector-origin"></div>
+                                <div class="vector-line vector-a"></div>
+                                <div class="vector-line vector-b"></div>
+                                <div class="vector-label label-a">Movie A (Vector)</div>
+                                <div class="vector-label label-b">Movie B (Vector)</div>
+                            </div>
+                            <div style="display: flex; gap: 20px; text-align: center; margin-top: 10px;">
+                                <div class="info-box accent"><strong>Angle = 0°</strong><span>Cosine = 1 (Identical)</span></div>
+                                <div class="info-box"><strong>Angle = 90°</strong><span>Cosine = 0 (Unrelated)</span></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card" data-aos="fade-up">
+                    <div class="card-header">
+                        <h3>Step 4: The Recommendation Function</h3>
+                        <p>ดึงลิสต์อันดับหนังแนะนำเมื่อค้นหา</p>
+                    </div>
+                    <div class="card-body">
+                        <p style="margin-bottom: 15px;">ท้ายสุด ฟังก์ชันนี้จะทำงานโดยรับชื่อหนังที่ผู้ใช้ป้อนเข้ามา ➔ หา index ของหนังเรื่องนั้นในฐานข้อมูล ➔ ดึงรายชื่อหนังที่มีค่า Cosine Similarity สูงที่สุด 5 อันดับแรก ➔ และส่งกลับคืนเป็นคำแนะนำสำหรับผู้ใช้งาน!</p>
+                        <div class="info-container">
+                            <div class="funnel-container">
+                                <div class="funnel-level l1">1. User Input: "Inception"</div>
+                                <div style="color: var(--text-secondary);">↓ Finds Movie Index ↓</div>
+                                <div class="funnel-level l2">2. Extract Cosine Similarity Array</div>
+                                <div style="color: var(--text-secondary);">↓ Sorts Scores [High to Low] ↓</div>
+                                <div class="funnel-level l3">3. Slice Top 5 Matches</div>
+                                <div style="color: var(--text-secondary);">↓ Returns Titles ↓</div>
+                                <div class="funnel-level l4">4. Final Recommendations</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section: AI Engine (Final Tool) -->
+        <section class="section section-dark">
+            <div class="container">
+                <div class="recommender-container">
+                    <div class="recommender-header" data-aos="fade-up">
+                        <h2>AI SIMILARITY <span class="accent">ENGINE</span></h2>
+                        <p>ลองค้นหาภาพยนตร์ที่คุณชื่นชอบเพื่อดูระบบ AI ของเราทำงานจริง!</p>
+                    </div>
+                    <div class="search-row" data-aos="fade-up" data-aos-delay="100">
+                        <input type="text" id="movieSearch" placeholder="ระบุชื่อหนัง..." list="movieList">
+                        <datalist id="movieList"></datalist>
+                        <button id="searchBtn">ประมวลผล</button>
+                    </div>
+                    <div id="results" class="results-grid"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- NEW ML METHODOLOGY SECTION -->
+        <section class="section" style="background-color: var(--white); border-top: 1px solid #ddd;">
+            <div class="container" style="max-width: 1000px; margin: 0 auto;">
+                <div class="section-intro" data-aos="fade-right" style="text-align: center; margin-bottom: 50px;">
+                    <h2 class="section-heading" style="margin-bottom: 15px;">ML PREDICTION <span class="text-accent">METHODOLOGY</span></h2>
+                    <p style="color: var(--text-secondary); font-size: 1.1rem;">เจาะลึกกระบวนการคิดของอัลกอริทึมในการพยากรณ์ผลลัพธ์ (Random Forest)</p>
+                </div>
+                
+                <div class="card" data-aos="fade-up">
+                    <div class="card-header">
+                        <h3>Step 1: Feature Representation (One-Hot Encoding)</h3>
+                        <p>การแปลงหมวดหมู่ภาพยนตร์ให้อยู่ในรูปที่โมเดลคำนวณได้</p>
+                    </div>
+                    <div class="card-body">
+                        <p style="margin-bottom: 15px;">ข้อมูลหมวดหมู่ (Genre) ที่เป็นข้อความ เช่น "Action", "Sci-Fi" ไม่สามารถนำไปคำนวณทางคณิตศาสตร์ได้โดยตรง เราจึงใช้เทคนิค <b>One-Hot Encoding</b> แยกหมวดหมู่เป็นคอลัมน์ใหม่ หากหนังมีหมวดหมู่นั้นจะระบุค่า <b>1</b> (มี) และถ้าไม่มีจะระบุ <b>0</b> (ไม่มี)</p>
+                        <div class="info-container">
+                            <div class="info-box">
+                                <strong>Movie Genre</strong>
+                                <span>Action, Sci-Fi</span>
+                            </div>
+                            <div class="info-arrow">
+                                <span>Encoding</span>
+                                ➔
+                            </div>
+                            <div class="info-matrix" style="grid-template-columns: repeat(4, 1fr);">
+                                <div class="matrix-cell"><strong>Action</strong><br><span style="color:var(--accent-color);">1</span></div>
+                                <div class="matrix-cell"><strong>Comedy</strong><br>0</div>
+                                <div class="matrix-cell"><strong>Drama</strong><br>0</div>
+                                <div class="matrix-cell"><strong>Sci-Fi</strong><br><span style="color:var(--accent-color);">1</span></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card" data-aos="fade-up">
+                    <div class="card-header">
+                        <h3>Step 2: Decision Tree Construction</h3>
+                        <p>การสร้างตัวตัดสินใจย่อยแบบต้นไม้</p>
+                    </div>
+                    <div class="card-body">
+                        <p style="margin-bottom: 15px;">โมเดล Machine Learning ของเราจะสร้าง <b>Decision Tree (ต้นไม้ตัดสินใจ)</b> ที่เรียนรู้เงื่อนไขความสัมพันธ์จากข้อมูลในอดีต ต้นไม้แต่ละต้นจะถามคำถามเช่น "มีรายได้เกิน 100M ไหม?" หรือ "ความยาวหนังเกิน 120 นาทีรึเปล่า?" เพื่อประเมินเรตติ้งที่น่าจะเป็นไปได้มากที่สุด</p>
+                        <div class="info-container" style="background: transparent; border: none; padding: 0;">
+                            <div class="tree-container">
+                                <div class="tree-node root-node">Revenue > $100M?</div>
+                                <div class="tree-branches">
+                                    <div class="tree-branch-container">
+                                        <div class="tree-line left-line"><span>Yes</span></div>
+                                        <div class="tree-node child-node accent-node">Metascore > 60?</div>
+                                        <div class="tree-branches">
+                                            <div class="tree-branch-container">
+                                                <div class="tree-line left-line"><span>Yes</span></div>
+                                                <div class="tree-leaf">Rating: 7.8⭐</div>
+                                            </div>
+                                            <div class="tree-branch-container">
+                                                <div class="tree-line right-line"><span>No</span></div>
+                                                <div class="tree-leaf">Rating: 6.5⭐</div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="tree-branch-container">
+                                        <div class="tree-line right-line"><span>No</span></div>
+                                        <div class="tree-node child-node">Runtime > 120m?</div>
+                                        <div class="tree-branches">
+                                            <div class="tree-branch-container">
+                                                <div class="tree-line left-line"><span>Yes</span></div>
+                                                <div class="tree-leaf">Rating: 6.8⭐</div>
+                                            </div>
+                                            <div class="tree-branch-container">
+                                                <div class="tree-line right-line"><span>No</span></div>
+                                                <div class="tree-leaf">Rating: 5.4⭐</div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card" data-aos="fade-up">
+                    <div class="card-header">
+                        <h3>Step 3: Random Forest Assembly</h3>
+                        <p>การรวบรวม "ป่า" ของต้นไม้เพื่อผลลัพธ์ที่แม่นยำ</p>
+                    </div>
+                    <div class="card-body">
+                        <p style="margin-bottom: 15px;">เราใช้โมเดล <b>Random Forest Regressor</b> ซึ่งเป็นการนำเอา Decision Tree จำนวนมาก (เช่น 100 ต้น) ที่ถูกสอนด้วยชุดข้อมูลย่อยที่สุ่มขึ้นมาแบบต่างกัน หลังจากนั้นเมื่อมีโจทย์ใหม่เข้ามา ต้นไม้ทุกต้นจะให้คะแนนพยากรณ์ของตัวเอง แล้วระบบจะ <b>"หาค่าเฉลี่ย" (Average)</b> ของทุกเสียงโหวต เพื่อให้ได้คำตอบที่เสถียรและแม่นยำที่สุด ลดโอกาสทายพลาดของต้นไม้เพียงต้นเดียว</p>
+                        <div class="info-container" style="justify-content: space-around;">
+                            <div style="display: flex; flex-direction: column; align-items: center; gap: 10px;">
+                                <div style="display: flex; gap: 15px; margin-bottom: 20px;">
+                                    <div class="info-box" style="padding: 10px;">🌲 Tree 1<br><span style="color:var(--accent-color); font-weight: bold;">7.4⭐</span></div>
+                                    <div class="info-box" style="padding: 10px;">🌲 Tree 2<br><span style="color:var(--accent-color); font-weight: bold;">6.9⭐</span></div>
+                                    <div class="info-box" style="padding: 10px;">🌲 Tree 3<br><span style="color:var(--accent-color); font-weight: bold;">7.8⭐</span></div>
+                                </div>
+                                <div class="info-arrow"><span>Average</span>↓↓↓</div>
+                                <div class="info-box result" style="font-size: 1.2rem; padding: 20px 40px;">
+                                    <strong>Final Prediction</strong>
+                                    <span style="font-size: 2rem; color: var(--accent-color); font-weight: 900;">7.37⭐</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- NEW ML MODEL PERFORMANCE SECTION -->
+        <section class="section section-dark">
+            <div class="container" style="max-width: 1200px; margin: 0 auto;">
+                <div class="section-intro" data-aos="fade-right">
+                    <h2 class="section-heading">OPTIMIZED <span class="accent">MODEL PERFORMANCE</span></h2>
+                    <p>การประเมินความแม่นยำและเจาะลึกปัจจัยที่มีผลต่อคะแนนวิจารณ์ภาพยนตร์มากที่สุด</p>
+                </div>
+
+                <!-- Stats Row -->
+                <div class="grid-1" style="grid-template-columns: 1fr 1fr; margin-bottom: 40px; text-align: center;">
+                    <div class="card" data-aos="fade-up" style="background: var(--primary-color); border: 1px solid #334155; box-shadow: 0 10px 25px rgba(0,0,0,0.2);">
+                        <div class="card-body">
+                            <h4 style="color: #94a3b8; text-transform: uppercase; font-size: 0.95rem; font-weight: 700; letter-spacing: 2px;">Mean Squared Error (MSE)</h4>
+                            <div style="font-size: 3.5rem; font-weight: 900; color: var(--white); margin: 15px 0;">0.397</div>
+                            <p style="color: #cbd5e1; font-size: 1rem; line-height: 1.5;">ความผันผวนของคะแนนเฉลี่ยเพียง <span style="color:var(--accent-color); font-weight: bold;">±0.6 ดาว</span> เท่านั้น ถือว่าแม่นยำสูง</p>
+                        </div>
+                    </div>
+                    <div class="card" data-aos="fade-up" data-aos-delay="100" style="background: var(--primary-color); border: 1px solid #334155; box-shadow: 0 10px 25px rgba(0,0,0,0.2);">
+                        <div class="card-body">
+                            <h4 style="color: #94a3b8; text-transform: uppercase; font-size: 0.95rem; font-weight: 700; letter-spacing: 2px;">R-Squared (R²) Value</h4>
+                            <div style="font-size: 3.5rem; font-weight: 900; color: var(--accent-color); margin: 15px 0;">58.5%</div>
+                            <p style="color: #cbd5e1; font-size: 1rem; line-height: 1.5;">โมเดลอธิบายความแปรปรวนของเรตติ้งได้ถึง <span style="color:var(--white); font-weight: bold;">เกือบ 60%</span> จากปัจจัยทั้งหมด</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Charts Row -->
+                <div class="grid-1" style="grid-template-columns: 1fr; gap: 40px;">
+                    
+                    <!-- Plot 1: Actual vs Predicted -->
+                    <div class="card chart-card" data-aos="fade-up">
+                        <div class="card-header">
+                            <h3>Actual vs. Predicted Ratings</h3>
+                            <p>ความแม่นยำในการทำนาย (จุดยิ่งเกาะเส้นสีส้ม ยิ่งแม่นยำ)</p>
+                        </div>
+                        <div class="card-body">
+                            <div class="chart-wrapper-full" style="height: 500px;">
+                                <canvas id="actualVsPredictedChart"></canvas>
+                            </div>
+                            <div class="insight-content" style="margin-top: 20px; background: rgba(0,0,0,0.02); padding: 15px; border-left: 4px solid var(--accent-color); border-radius: 0 8px 8px 0;">
+                                <p style="font-size: 1rem; color: var(--primary-color); line-height: 1.6;">
+                                    <strong>Insight:</strong> โมเดลนี้จะทำนายได้แม่นยำสูงสุดกับภาพยนตร์ที่มีคะแนนในกลุ่มมาตรฐาน <strong>(6.0 - 8.0)</strong> 
+                                    เนื่องจากมีปริมาณข้อมูลตัวอย่างให้เรียนรู้เยอะเป็นพิเศษ 
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Plot 2: Feature Importance -->
+                    <div class="card chart-card" data-aos="fade-up" data-aos-delay="100">
+                        <div class="card-header">
+                            <h3>Top 10 Rating Drivers (Feature Importance)</h3>
+                            <p>ปัจจัยที่ AI ให้น้ำหนักสูงสุดในการคำนวณหาเรตติ้ง</p>
+                        </div>
+                        <div class="card-body">
+                            <div class="chart-wrapper-full" style="height: 500px;">
+                                <canvas id="featureImportanceMlChart"></canvas>
+                            </div>
+                            <div class="insight-content" style="margin-top: 20px; background: rgba(0,0,0,0.02); padding: 15px; border-left: 4px solid var(--accent-color); border-radius: 0 8px 8px 0;">
+                                <p style="font-size: 1rem; color: var(--primary-color); line-height: 1.6;">
+                                    <strong>Key Finding:</strong> ปัจจัยด้าน <span style="font-weight: 800; color: var(--primary-color);">"กระแสตอบรับ/จำนวนโหวต"</span> และ <span style="font-weight: 800; color: var(--primary-color);">"ความยาวหนัง"</span> ทรงอิทธิพลที่สุด 
+                                    ขณะที่หมวดหมู่คลาสสิกอย่าง <span class="accent" style="font-weight: bold;">Drama</span> มีผลต่อคะแนนชัดเจนกว่าหมวดหมู่ย่อยอื่นๆ
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- Section: ML Rating Predictor -->
+        <section class="section">
+            <div class="container">
+                <div class="predictor-card" data-aos="fade-up">
+                    <div class="predictor-header">
+                        <h2>ML RATING <span class="accent">PREDICTOR</span></h2>
+                        <p>ทดลองปรับปัจจัยต่างๆ ของมิติการสร้างหนัง แล้วให้ Machine Learning คำนวณความน่าจะเป็นของคะแนน IMDB</p>
+                    </div>
+                    <div class="predictor-grid">
+                        <div class="predictor-form">
+                            <div class="form-group">
+                                <label for="predGenre">หมวดหมู่หลัก (Major Genre)</label>
+                                <select id="predGenre" class="modern-select">
+                                    <!-- Options populated by JS -->
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="predRevenue">ทุนสร้าง/คาดการณ์รายได้ (Millions $): <span id="valRevenue" class="accent">50</span>M</label>
+                                <input type="range" id="predRevenue" min="1" max="500" value="50">
+                            </div>
+                            <div class="form-group">
+                                <label for="predRuntime">ความยาวหนัง (Minutes): <span id="valRuntime" class="accent">100</span>m</label>
+                                <input type="range" id="predRuntime" min="60" max="240" value="100">
+                            </div>
+                            <div class="form-group">
+                                <label for="predVotes">กระแส/ความนิยม (Votes Estimate): <span id="valVotes" class="accent">100K</span></label>
+                                <input type="range" id="predVotes" min="10000" max="1000000" step="10000" value="100000">
+                            </div>
+                            <button id="btnPredict" class="btn-primary" style="margin-top: 20px; width: 100%;">ทำนายเรตติ้ง (PREDICT)</button>
+                        </div>
+                        <div class="predictor-result-area">
+                            <div class="result-circle" id="resultCircle">
+                                <span class="result-score" id="predResult">--</span>
+                                <span class="result-label">/ 10</span>
+                            </div>
+                            <p class="result-desc" id="predStatus">ปรับตั้งค่าด้านซ้ายแล้วกดปุ่มทำนายเพื่อนดูผลลัพธ์</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <footer class="footer">
+            <div class="container">
+                <p>© 2026 IMDB ADVANCED ANALYTICS | Data Science Pipeline Portfolio</p>
+            </div>
+        </footer>
+
+        <script src="https://unpkg.com/aos@next/dist/aos.js"></script>
+        <script src="script.js"></script>
+</body>
+
+</html>
